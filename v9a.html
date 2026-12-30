@@ -1,0 +1,513 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>宁波—潮汕 春节自驾7天 · 去同质化版 v9A（双英歌版：D3潮博馆 + D5潮州体验馆 · 含土楼 · 含D1烟台山 · 酒店主1备2）</title>
+<style>
+  :root{
+    --ink:#1f2937; --muted:#64748b; --line:#e5e7eb; --bg:#f3f5f7; --card:#ffffff;
+    --teal:#0f766e; --teal-soft:#e6f4f1; --teal-dark:#115e59;
+    --blue:#1d4ed8; --blue-soft:#e8eefc;
+    --purple:#6d28d9; --purple-soft:#f1eafb;
+    --amber:#b45309; --amber-soft:#fdf3e3;
+    --red:#b91c1c; --red-soft:#fdecec;
+    --gold:#a16207;
+    --shadow:0 1px 3px rgba(15,23,42,.06), 0 8px 24px rgba(15,23,42,.04);
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{font-family:"PingFang SC","Microsoft YaHei",system-ui,-apple-system,sans-serif;background:var(--bg);color:var(--ink);font-size:15px;line-height:1.75;-webkit-font-smoothing:antialiased}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 18px}
+  a{color:inherit;text-decoration:none}
+
+  /* Hero */
+  .hero{background:linear-gradient(135deg,#0b3b36 0%,#115e59 55%,#0f766e 100%);color:#fff;padding:44px 0 34px}
+  .hero-top{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:14px}
+  .ver{background:#f59e0b;color:#1f2937;font-weight:800;font-size:12.5px;padding:3px 11px;border-radius:999px;letter-spacing:.5px}
+  .hero .pill{border:1px solid rgba(255,255,255,.35);background:rgba(255,255,255,.1);padding:3px 11px;border-radius:999px;font-size:12.5px}
+  .hero h1{font-size:30px;line-height:1.35;letter-spacing:.5px;margin-bottom:8px}
+  .hero .sub{font-size:14.5px;opacity:.92;max-width:820px}
+  .hero-meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
+  .hero-meta span{font-size:12.5px;background:rgba(255,255,255,.12);border:1px solid rgba(255,255,255,.18);border-radius:8px;padding:4px 10px}
+
+  /* Sticky nav */
+  .toc{position:sticky;top:0;z-index:30;background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+  .toc .wrap{display:flex;gap:20px;overflow-x:auto;padding-top:11px;padding-bottom:11px;white-space:nowrap;scrollbar-width:none}
+  .toc .wrap::-webkit-scrollbar{display:none}
+  .toc a{font-size:13.5px;color:#475569;font-weight:600}
+  .toc a:hover{color:var(--teal)}
+
+  /* Layout */
+  main{padding-bottom:56px}
+  .panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:24px 26px;margin-top:20px;box-shadow:var(--shadow)}
+  h2{font-size:20px;color:var(--teal);display:flex;align-items:center;gap:10px;margin-bottom:14px;line-height:1.4}
+  h2 .no{width:26px;height:26px;border-radius:8px;background:var(--teal);color:#fff;font-size:13px;display:inline-flex;align-items:center;justify-content:center;flex:none}
+  h3{font-size:16px;margin:16px 0 8px;color:#0f172a}
+  p{font-size:14.5px}
+  ul{padding-left:20px;margin:8px 0}
+  li{font-size:14px;margin:5px 0}
+  b{font-weight:700}
+  .muted{color:var(--muted)}
+  .small{font-size:12.5px;color:var(--muted)}
+
+  /* Facts */
+  .facts{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:12px;margin-top:20px}
+  .fact{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:14px 16px;box-shadow:var(--shadow)}
+  .fact b{display:block;font-size:21px;color:var(--teal);line-height:1.3}
+  .fact span{font-size:12.5px;color:var(--muted)}
+
+  /* Route */
+  .route{display:grid;grid-template-columns:repeat(6,1fr);gap:10px;margin-top:6px}
+  .rstep{background:#f8fafc;border:1px solid var(--line);border-radius:12px;padding:12px;position:relative}
+  .rstep .day{font-size:11.5px;font-weight:800;color:#fff;background:var(--teal);border-radius:6px;padding:1px 7px;display:inline-block;margin-bottom:6px}
+  .rstep .city{display:block;font-weight:800;font-size:15px}
+  .rstep .meta{display:block;font-size:11.5px;color:var(--muted);margin-top:3px;line-height:1.55}
+  @media(max-width:900px){.route{grid-template-columns:repeat(3,1fr)}}
+  @media(max-width:560px){.route{grid-template-columns:repeat(2,1fr)}}
+
+  /* Tables */
+  .table-wrap{overflow-x:auto;margin-top:10px;border:1px solid var(--line);border-radius:12px}
+  table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:760px;background:#fff}
+  th{background:var(--teal-soft);color:#0f5f59;text-align:left;font-weight:700;padding:10px 12px;border-bottom:1px solid #cfe6e1;white-space:nowrap}
+  td{padding:10px 12px;border-bottom:1px solid #eef0f3;vertical-align:top}
+  tr:last-child td{border-bottom:none}
+  tbody tr:nth-child(even) td{background:#fbfcfd}
+  table.compact{min-width:640px;font-size:13px}
+  table.compact th, table.compact td{padding:8px 10px}
+
+  /* Day cards */
+  .day-card{background:var(--card);border:1px solid var(--line);border-left:4px solid var(--teal);border-radius:14px;padding:18px 20px;margin-top:14px;box-shadow:var(--shadow)}
+  .day-card.unique{border-left-color:var(--purple)}
+  .dhead{display:flex;flex-wrap:wrap;align-items:center;gap:9px;margin-bottom:10px}
+  .dchip{background:var(--teal);color:#fff;font-weight:800;font-size:13.5px;padding:2px 10px;border-radius:7px}
+  .day-card.unique .dchip{background:var(--purple)}
+  .dtitle{font-size:17px;font-weight:800;line-height:1.4}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+  .chip{font-size:12px;padding:2px 9px;border-radius:999px;background:#f1f5f9;color:#334155;border:1px solid #e2e8f0}
+  .chip.time{background:var(--amber-soft);color:var(--amber);border-color:#f3d9b1}
+  .chip.drive{background:var(--blue-soft);color:var(--blue);border-color:#cddaf7}
+  .chip.zero{background:var(--teal-soft);color:var(--teal);border-color:#bfe3dc}
+  .kv{display:grid;grid-template-columns:68px 1fr;gap:10px;padding:7px 0;border-top:1px dashed #e8ecf1;font-size:14.5px}
+  .kv:first-of-type{border-top:none}
+  .k{font-size:12.5px;font-weight:800;text-align:center;border-radius:7px;height:fit-content;padding:2px 0;background:var(--teal-soft);color:var(--teal)}
+  .k.go{background:var(--blue-soft);color:var(--blue)}
+  .k.chg{background:var(--teal);color:#fff}
+  .k.see{background:var(--purple-soft);color:var(--purple)}
+  .k.eat{background:var(--amber-soft);color:var(--amber)}
+  .food{color:var(--amber);font-weight:700}
+  .tag{display:inline-block;background:var(--purple);color:#fff;font-size:11px;padding:1px 7px;border-radius:999px;margin-right:5px;vertical-align:middle;font-weight:700}
+
+  /* Callouts */
+  .warn,.tip,.good,.note{border-radius:10px;padding:11px 14px;font-size:13.5px;margin-top:10px;border:1px solid}
+  .warn{background:var(--red-soft);border-color:#f4c7c7;border-left:4px solid var(--red)}
+  .tip{background:var(--amber-soft);border-color:#f0d7b2;border-left:4px solid var(--gold)}
+  .good{background:var(--teal-soft);border-color:#bfe3dc;border-left:4px solid var(--teal)}
+  .note{background:#f8fafc;border-color:var(--line);border-left:4px solid #94a3b8}
+
+  /* Hero footer */
+  footer{text-align:center;color:var(--muted);font-size:12px;line-height:1.9;margin-top:24px;padding:0 8px}
+  .top-link{display:inline-block;margin-top:16px;font-size:12.5px;color:var(--teal);border:1px solid #bfe3dc;background:var(--teal-soft);padding:4px 12px;border-radius:999px}
+
+  @media(max-width:640px){
+    body{font-size:14.5px}
+    .hero h1{font-size:24px}
+    .panel{padding:18px 16px;border-radius:14px}
+    .day-card{padding:15px 14px}
+    .chips{margin-left:0;width:100%}
+    .kv{grid-template-columns:56px 1fr;gap:8px}
+    h2{font-size:18px}
+  }
+  @media print{
+    body{background:#fff}
+    .toc,.top-link{display:none}
+    .panel,.day-card,.fact{box-shadow:none;break-inside:avoid}
+    .hero{background:#fff;color:#111;border-bottom:2px solid #111}
+    .hero .pill,.hero-meta span{color:#111;border-color:#999;background:#f3f4f6}
+  }
+</style>
+</head>
+<body>
+
+<header class="hero">
+  <div class="wrap">
+    <div class="hero-top">
+      <span class="ver">v9A · 2026-12-30 修订</span>
+      <span class="pill">2027 春节 · 7天6晚</span>
+      <span class="pill">腾势N8 1003km纯电旗舰版</span>
+    </div>
+    <h1>宁波 → 潮汕 春节自驾慢游</h1>
+    <p class="sub">去同质化版 · 含福建土楼（云水谣）· <b>双英歌版：D3 潮博馆（大场馆）+ D5 潮州英歌体验馆（茶馆小场）</b> · D1 烟台山晚间小活动 · 保侨批馆 · 街头只远观 · 不上岛不去海边 · 高速 5 折续航 · 每 300–400km 下高速补能（主 1 备 2）</p>
+    <div class="hero-meta">
+      <span>2/7 初二（周日）出发</span>
+      <span>2/13 初八（周六）返抵</span>
+      <span>三大一小套房 · 远离核心市区</span>
+      <span>全程最高约 606km/天，≤700–800km</span>
+      <span>v9A 双英歌版：潮博馆 + 潮州体验馆</span>
+    </div>
+  </div>
+</header>
+
+<nav class="toc" aria-label="页面目录">
+  <div class="wrap">
+    <a href="#overview">总览</a>
+    <a href="#days">每日行程</a>
+    <a href="#charging">高速补能</a>
+    <a href="#tulou">福建土楼</a>
+    <a href="#shows">演艺</a>
+    <a href="#compare">独家对照</a>
+    <a href="#film">电影取景地</a>
+    <a href="#hotel">住宿</a>
+    <a href="#food">美食</a>
+    <a href="#cost">费用</a>
+    <a href="#checklist">贴心清单</a>
+  </div>
+</nav>
+
+<main class="wrap">
+
+  <section class="facts" aria-label="关键数字">
+    <div class="fact"><b>7天6晚</b><span>初二出发 → 初八返抵</span></div>
+    <div class="fact"><b>约 2,420km</b><span>全程约 2,350–2,450km</span></div>
+    <div class="fact"><b>4 次</b><span>高速下出口补能</span></div>
+    <div class="fact"><b>最长 606km</b><span>单日最长（D7，纯驾约 6.8h）</span></div>
+    <div class="fact"><b>2 场</b><span>室内英歌舞（D3 潮博馆 + D5 潮州体验馆）</span></div>
+    <div class="fact"><b>1 晚</b><span>云水谣土楼（福建唯一景点）</span></div>
+  </section>
+
+  <section id="overview" class="panel">
+    <h2><span class="no">1</span>7天6晚总览（2月7日初二 → 2月13日初八）</h2>
+    <div class="route">
+      <div class="rstep"><span class="day">D1 · 2/7 初二</span><span class="city">宁波 → 福州</span><span class="meta">约580km · 7:00 出发<br>15:00–16:00 到 · 仅中转</span></div>
+      <div class="rstep"><span class="day">D2 · 2/8 初三</span><span class="city">福州 → 云水谣</span><span class="meta">约381km · 8:00 出发<br>13:30–14:30 到 · 土楼</span></div>
+      <div class="rstep"><span class="day">D3 · 2/9 初四</span><span class="city">云水谣 → 汕头</span><span class="meta">约218km · 10:00 出发<br>13:00–13:30 到 · 潮博馆</span></div>
+      <div class="rstep"><span class="day">D4 · 2/10 初五</span><span class="city">汕头 → 潮州</span><span class="meta">约54km · 9:00 出门<br>14:00–14:30 到 · 龙湖古寨</span></div>
+      <div class="rstep"><span class="day">D5 · 2/11 初六</span><span class="city">潮州古城</span><span class="meta">0km · 步行/打车<br>全平地慢游 · 英歌体验馆②</span></div>
+      <div class="rstep"><span class="day">D6–D7 · 2/12–13</span><span class="city">潮州 → 延平 → 宁波</span><span class="meta">约480–560km + 606km<br>D6 16:00–17:00 到 · D7 16:30–17:30 到</span></div>
+    </div>
+
+    <div class="tip"><b>假期与高速：</b>2027 春节放假 <b>2月5日（除夕）—2月13日（初八）共9天</b>；7座及以下小客车高速免费 2月5日 0:00—2月13日 24:00（以驶出出口时间为准）。本行程 2/7—2/13 全程免费。<br><b>单日上限 700–800km：</b>单日最长 D7 约606km（D1 约580km）；单日纯驾驶最长 D7 约6.8h（≤7–8h）。时间已含春节车流与下高速补能预估，实际以导航为准。</div>
+
+    <h3>每日一览表</h3>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>天</th><th>日期</th><th>行程</th><th>出发 → 到达</th><th>纯驾驶</th><th>含补能总耗时</th><th>住宿</th></tr></thead>
+        <tbody>
+          <tr><td><b>D1</b></td><td>2/7 初二（周日）</td><td>宁波 → 福州（中转 + 晚间烟台山小活动）</td><td>7:00 → 15:00–16:00</td><td>6.5–7h（约580km）</td><td>8–9h</td><td><b>主选</b> 全季酒店（烟台山公园上三路店）<br>备选1 仓山万达金山地铁站亚朵 · 备选2 全季（仓山万达奥体店）</td></tr>
+          <tr><td><b>D2</b></td><td>2/8 初三（周一）</td><td>福州 → 南靖·云水谣</td><td>8:00 → 13:30–14:30</td><td>4.4–4.8h（约381km）</td><td>5.5–6.5h</td><td><b>主选</b> 简宿·云水隐庐（云水谣店）<br>备选1 花奢·1949（水车店）· 备选2 云水歌谣·蝶墅</td></tr>
+          <tr><td><b>D3</b></td><td>2/9 初四（周二）</td><td>云水谣 → 汕头（潮博馆+小公园）</td><td>10:00 → 13:00–13:30</td><td>2.7h（约218km）</td><td>3–3.5h</td><td><b>主选</b> 汕头万象城金砂东路亚朵<br>备选1 万象城黄河路亚朵 · 备选2 丽呈铂锐（龙眼南路店）</td></tr>
+          <tr><td><b>D4</b></td><td>2/10 初五（周三）</td><td>汕头 → 龙湖古寨 → 潮州</td><td>9:00 出门 → 14:00–14:30 到潮州</td><td>1.5–2h（约54km+市内）</td><td>—</td><td><b>主选</b> 潮州人民广场亚朵<br>备选1 莱汾臻品逸宿 · 备选2 素雅精品公寓</td></tr>
+          <tr><td><b>D5</b></td><td>2/11 初六（周四）</td><td>潮州古城全平地线</td><td>8:30 出门 → 21:00 前回酒店</td><td>0km（步行/打车）</td><td>—</td><td>同上（潮州连住第2晚）</td></tr>
+          <tr><td><b>D6</b></td><td>2/12 初七（周五）</td><td>潮州 → 南平延平（中转，仅住）</td><td>8:30 → 16:00–17:00</td><td>约6h（约480–560km）</td><td>7.5–8.5h</td><td><b>主选</b> 南平雅阁国际大酒店<br>备选1 汉歌诚品（延平站大学城店）· 备选2 维也纳（南平延平店）</td></tr>
+          <tr><td><b>D7</b></td><td>2/13 初八（周六）</td><td>南平延平 → 宁波</td><td>8:00 → 16:30–17:30（可晚到）</td><td>约6.8h（约606km）</td><td>8–9.5h</td><td>到家</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="days">
+    <h2 style="margin-top:26px"><span class="no">2</span>每日行程</h2>
+
+    <article class="day-card unique">
+      <div class="dhead">
+        <span class="dchip">D1</span>
+        <span class="dtitle">初二 2/7（周日）· 宁波 → 福州（中转①，仅住）</span>
+        <span class="chips"><span class="chip time">7:00 出发 → 15:00–16:00 抵</span><span class="chip drive">约580km</span><span class="chip">纯驾 6.5–7h · 总 8–9h</span><span class="chip">晚间：烟台山 1–1.5h</span></span>
+      </div>
+      <div class="kv"><div class="k go">行</div><div>7:00 从宁波出发走 <b>G15 沈海高速</b>。纯驾驶约 6.5–7h；春节初二车流 + 分水关下高速补能约 30–45min，全程按 <b>8–9h</b> 预留。预计 <b>11:15–11:50 到分水关收费站</b>（约 362km，按5折到点余电约 <b>28%</b>）；补能后约 218km/2.5h，<b>15:00–16:00 到福州</b>。单日约580km，低于700–800km上限。</div></div>
+      <div class="kv"><div class="k see">玩</div><div><b>D1 晚间小活动（平地、不爬山，约1–1.5小时）：烟台山历史风貌区</b>（仓山区，免费；近代领事馆/老洋房/江景，傍晚亮灯好走）。15:00–16:00 到福州 → 16:15–17:00 酒店入住休息 → <b>17:15–19:15 烟台山</b> → 19:30 烟台山/酒店周边晚餐 → 20:30 回酒店。若住晋安，改为三坊七巷/达明美食街晚餐散步（车程约15分钟）。<b>不安排爬山和收费景点。</b></div></div>
+      <div class="kv"><div class="k chg">充</div><div><b>下高速口：G15 分水关收费站（约362km，余约28%，落在300–400km补能区间）</b>。按“主选比亚迪闪充5km内、避开4S店、备选新电途收费”安排：<br><b>主选：闪充(宁德分水关收费站出口)</b>（比亚迪闪充，出口同名站，00:00–23:59，闲2/2，¥1.00/度起；按你的权益免费；非4S）<br><b>备选1：新电途快充（收费）福鼎分水关村委会停车场充电站</b>，距出口 2.35km，6枪/3闲<br><b>备选2：新电途快充（收费）远乐福鼎分水关重卡充电站</b>，距出口 2.38km，38枪（查询时0闲）；另5km内：中国石化玉苍山充电站 4.49km（6枪/6闲）。<br><i class="muted">说明：苍南收费站两家比亚迪闪充（瑞迪/苍南正瑞4S店）都是4S店，春节营业不确定，不作为主选；观美出口无5km内比亚迪闪充，已放弃。</i><br>到福州约余 50%+；<b>住处慢充过夜补满</b>（默认前提）。</div></div>
+      <div class="kv"><div class="k see">说明</div><div><b>福建只玩土楼</b>：福州仅作中转住宿+吃饭，除晚间烟台山平地小活动外，不安排船政文化城、罗星塔、《最忆船政》等景点；若住晋安可用三坊七巷/达明美食街当晚餐点。</div></div>
+      <div class="kv"><div class="k eat">吃</div><div>酒店附近简餐：鱼丸、肉燕、锅边糊、扁肉等福州小吃，不进城逛。</div></div>
+      <div class="kv"><div class="k">住</div><div><b>主选：全季酒店（福州烟台山公园上三路店）</b>｜<b>备选1：福州仓山万达金山地铁站亚朵酒店</b>｜<b>备选2：全季酒店（福州仓山万达广场奥体店）</b>。选仓山区（非核心、近烟台山、上G15方便）；避开三坊七巷核心；订前确认可住4人、免费停车、充电桩、含4早；BYD闪充按小程序搜酒店定位。详见住宿专题。</div></div>
+    </article>
+
+    <article class="day-card unique">
+      <div class="dhead">
+        <span class="dchip">D2</span>
+        <span class="dtitle">初三 2/8（周一）· 福州 → 南靖·云水谣（福建唯一景点·土楼）</span>
+        <span class="chips"><span class="chip time">8:00 出发 → 13:30–14:30 抵</span><span class="chip drive">约381km</span><span class="chip">纯驾 4.4–4.8h · 总 5.5–6.5h</span></span>
+      </div>
+      <div class="kv"><div class="k go">行</div><div>8:00 福州出发，走沈海高速转漳州北连接线。纯驾驶约 4.4–4.8h；春节车流 + 漳州北闪充/午饭约 40–60min，总耗时按 <b>5.5–6.5h</b> 预留。预计 <b>11:30–12:00 到漳州北收费站</b>（约283km，余电约 <b>44%</b>）；闪充+午饭后走约 103km/1.4–1.6h 进山，<b>13:30–14:30 到云水谣</b>（白天进山，不夜驾）。</div></div>
+      <div class="kv"><div class="k chg">充</div><div><b>下高速口：S61 漳州北收费站（约283km，余约44%）</b>——下一出口南靖 5km 内没有闪充，所以提前在漳州北补。出口5km内优先比亚迪闪充（避开4S店）：<br><b>主选：闪充(漳州闽南水乡亚朵酒店)</b>，距出口 3.45km，00:00–23:59，闲2/2<br><b>备选1：闪充(漳州益民花园西区)充电站</b>，距出口 3.93km，00:00–24:00，闲2/2<br><b>备选2：新电途快充（收费）智电新能源快充站（大车可充）</b>，距出口 2.95km，4/30闲<br><i class="muted">说明：华骏天捷/全迪两家比亚迪闪充是4S店，春节营业不确定，不作为主选/备选；明欣福园5.03km略超5km，不列入。</i>到云水谣约余 70%；<b>住处慢充过夜补满</b>。</div></div>
+      <div class="kv"><div class="k see">独家</div><div><span class="tag">只此地有</span><b>南靖·云水谣土楼</b>：<b>怀远楼</b>（双环圆楼、保存最完好）＋<b>和贵楼</b>（建在沼泽地上的方楼，200多根松木打桩）＋溪边古栈道与百年榕树。古栈道、两座楼的一层都是平地，<b>老人只走一层，不上木楼梯</b>；鹅卵石路穿防滑鞋。本日下午先逛古栈道+怀远楼，傍晚村内散步。</div></div>
+      <div class="kv"><div class="k eat">吃</div><div>云水谣/书洋镇农家菜：土鸡汤、笋干、溪鱼、梅菜扣肉、客家酿豆腐；清淡为主，照顾老人孩子。</div></div>
+      <div class="kv"><div class="k">住</div><div><b>主选：简宿·云水隐庐（云水谣景区店）</b>｜<b>备选1：花奢·1949（云水谣水车店）</b>｜<b>备选2：云水歌谣·蝶墅</b>。新式民宿家庭套房（1晚）：确认<b>一楼无台阶或带电梯</b>、停车、暖气/热水、可住4人；<b>不建议住老木楼</b>（楼梯陡、隔音差、卫浴共用）。周边无BYD闪充，靠住处慢充；山区2月湿冷（约8–15℃），带薄羽绒。</div></div>
+      <div class="warn"><b>土楼门票与优惠：</b>云水谣景区 90 元/人（含怀远楼、和贵楼、古栈道），景交车 15 元另收；田螺坑单独售票 90 元（<b>本版放弃</b>：上下观景台要爬坡走台阶）。现行优惠参考：60–69 岁半价、70 岁以上免票，儿童按身高/年龄减免，<b>以景区公告为准</b>。</div>
+    </article>
+
+    <article class="day-card">
+      <div class="dhead">
+        <span class="dchip">D3</span>
+        <span class="dtitle">初四 2/9（周二）· 云水谣 → 汕头（潮博馆 + 小公园）</span>
+        <span class="chips"><span class="chip time">10:00 出发 → 13:00–13:30 抵</span><span class="chip drive">约218km</span><span class="chip">纯驾 2.7h · 总 3–3.5h</span></span>
+      </div>
+      <div class="kv"><div class="k go">行</div><div>8:30–9:45 补逛<b>和贵楼</b>（一层平地）；<b>10:00 出发</b>去汕头，约218km/2.7h，春节加20–40min，<b>13:00–13:30 到汕头</b>；午饭后 <b>14:45 前到潮博馆</b>看 15:30 场。本段<b>不需要高速补能</b>（出发满电，到汕头余约55%）。</div></div>
+      <div class="kv"><div class="k see">演艺</div><div><span class="tag">室内英歌舞①</span><b>汕头潮博馆英歌舞</b>（濠江区南滨路·潮汕历史文化博览中心，室内有座、约20–40分钟；周二至周日 10:30/15:30，周一闭馆，节假日可能加场；双人116元/三人168元/四人218元，1.2米以下免票；<b>提前预约</b>；原资料含舞狮，以当天节目为准）。<b>D5 还有第二场潮州英歌体验馆（茶馆小场，体验不同）。</b></div></div>
+      <div class="kv"><div class="k see">电影</div><div><span class="tag">阿嬷同款</span><b>小公园开埠区</b>：海平路77号（片中“暹南电影院”）、陶芳酒楼旧址（万安街3号，“裕丰银信局”），都在步行范围，平地免费。<b>打车进老城</b>，春节小公园难停车。</div></div>
+      <div class="kv"><div class="k eat">吃</div><div>晚上牛肉火锅正餐：<span class="food">福合埕、陈记顺和</span>等分店多、等位压力小；杏花吴记总店想试就错峰。带老人选有卡座的店。</div></div>
+      <div class="kv"><div class="k">住</div><div><b>主选：汕头万象城金砂东路亚朵酒店</b>｜<b>备选1：汕头万象城黄河路亚朵酒店</b>｜<b>备选2：丽呈铂锐酒店（万象城龙眼南路美食街店）</b>。龙湖区万象城外围（1晚），避开小公园老城；确认可住4人、停车+充电桩（住处慢充过夜补满）；附近非4S BYD闪充：金平浮西市场约2.75km、陇头社区约3.5km。详见住宿专题。</div></div>
+      <div class="warn"><b>赶不上 15:30 场怎么办：</b>若到汕头晚于15:00或孩子老人累了，潮博馆改到 D4 10:30 场（D4 侨批馆取消、龙湖古寨压缩到1.5小时）；<b>潮博馆必须提前预约（室内英歌舞①）；也可改到 D5 潮州体验馆（室内英歌舞②）。</b></div>
+    </article>
+
+    <article class="day-card unique">
+      <div class="dhead">
+        <span class="dchip">D4</span>
+        <span class="dtitle">初五 2/10（周三）· 汕头 → 龙湖古寨 → 潮州</span>
+        <span class="chips"><span class="chip time">9:00 出门 → 14:00–14:30 抵潮州</span><span class="chip drive">约54km + 市内</span><span class="chip">纯驾 1.5–2h</span></span>
+      </div>
+      <div class="kv"><div class="k go">行</div><div>9:00 从汕头酒店出门，先去侨批馆；<b>10:30–11:30 汕头→龙湖古寨</b>（约38km，春节预留50–70min）；<b>13:30–14:00 龙湖→潮州</b>（16km，25–35min）；全天车程约 <b>1.5–2h</b>，<b>14:00–14:30 到潮州</b>入住休息。</div></div>
+      <div class="kv"><div class="k see">看</div><div>9:00–9:45 <b>侨批文物馆</b>（市区，室内免费有座，电影“侨批”原型；<b>本版保留，优先去</b>）。<b>街头英歌/醒狮：只在顺路遇到时远观10–15分钟</b>（不挤进人群、不追场、不为它改行程；没遇到就放弃——D3 潮博馆已看室内英歌舞）。<b>不上岛、不去海边</b>（不排南澳岛/礐石/轮渡）。</div></div>
+      <div class="kv"><div class="k see">独家</div><div><span class="tag">只此地有</span><b>龙湖古寨</b>：始于宋、围于明、盛于清，“潮居典范、祠第千家”，几乎荟萃潮汕所有民居样式；女性祠堂“阿婆祠”、纪念老师的“先生祠”全国罕见；全盛时28处书斋；屋脊<b>嵌瓷</b>抬头就能看；《给阿嬷的情书》核心取景地（黄氏宗祠“泰国潮州会馆”“晓伟寻亲见爷爷牌位”）。11:30 到，逛寨+午饭到 13:30（约2小时，主街平整，<b>雨天石板微滑穿防滑鞋</b>）。</div></div>
+      <div class="kv"><div class="k eat">吃</div><div>寨内小吃：<span class="food">龙湖酥糖、龙湖炖糕、大糯粽、鸭丸、粿汁</span>；潮州晚餐：卤鹅、牛杂等。</div></div>
+      <div class="kv"><div class="k see">演艺</div><div><b>17:30 过河拆桥</b>（节假日广济桥 9:00–17:30、17:30清场拆浮桥；<b>17:10 前</b>到滨江长廊/下水门江边，平地免费看）；<b>20:00 广济桥灯光秀</b>（免费约10分钟，法定节假日一般 20:00 和 21:30 两场；下水门城楼对面广场视野好，江边风大带外套）。</div></div>
+      <div class="kv"><div class="k chg">充</div><div>本段不跑高速、不安排高速补能；出发满电，市区短途足够。潮州住宿两晚，<b>住处慢充过夜</b>即可。</div></div>
+      <div class="kv"><div class="k">住</div><div><b>主选：潮州人民广场亚朵酒店</b>｜<b>备选1：莱汾臻品逸宿</b>｜<b>备选2：素雅精品公寓</b>。湘桥区人民广场/潮州大道外围，<b>连住2晚</b>；避开牌坊街/古城内窄巷；确认可住4人、停车+充电桩；BYD闪充按小程序按酒店定位查。详见住宿专题。</div></div>
+    </article>
+
+    <article class="day-card">
+      <div class="dhead">
+        <span class="dchip">D5</span>
+        <span class="dtitle">初六 2/11（周四）· 潮州古城全平地线</span>
+        <span class="chips"><span class="chip time">8:30 出门 → 21:00 前回酒店</span><span class="chip zero">市内 0km · 步行+打车</span></span>
+      </div>
+      <div class="kv"><div class="k go">行</div><div><b>今天不开车</b>：古城内步行或打车，全天 0–10km 市内机动；爬台阶的韩文公祠/泰佛殿都不去。</div></div>
+      <div class="kv"><div class="k see">看</div><div><b>全天不爬山、不走台阶</b>：清晨牌坊街 → <b>开元寺</b>（平地院落）→ <b>潮州西湖</b>（湖心亭、虹桥、涵碧楼，电影取景地，平地）→ 古城茶馆喝工夫茶看潮剧；午后回民宿休息。想加独家点可去<b>郭少俊木雕艺术馆</b>看金漆木雕。<b>明确不走</b>：韩文公祠、泰佛殿（韩江东岸山坡，有台阶；泰佛殿门口远观即可）。</div></div>
+      <div class="kv"><div class="k see">演艺</div><div><span class="tag">室内英歌舞②</span><b>潮州府城英歌体验馆</b>（湘桥区太平路82号首层，11:00–22:00，成人88元/儿童49元，喝茶+舞狮+潮剧+英歌舞约30–40分钟，八仙桌拼桌，坐着看）<b>或</b> <b>潮湟英歌体验馆</b>（上水门街府学旧地，成人68元、双人136元，含功夫茶茶点）；<b>二选一</b>。与 D3 潮博馆大场馆演出体验不同：这里是茶馆小场、离演员近、有茶点、含舞狮+潮剧，带小孩更轻松；如只想喝茶听曲，也可改古城茶馆潮剧（不强制）。</div></div>
+      <div class="kv"><div class="k eat">吃</div><div><span class="food">镇记牛杂、阿娟牛肉丸、胡荣泉鸭母捻、潮州卤鹅、蚝烙、甘草水果</span>，古城周边平地可达。</div></div>
+      <div class="kv"><div class="k chg">充</div><div><b>不跑高速，不安排高速补能</b>；住处慢充过夜，为 D6 满电出发。</div></div>
+      <div class="kv"><div class="k">住</div><div>同上，潮州连住第2晚：<b>主选潮州人民广场亚朵酒店</b>（备选1 莱汾臻品逸宿 / 备选2 素雅精品公寓）。</div></div>
+    </article>
+
+    <article class="day-card">
+      <div class="dhead">
+        <span class="dchip">D6</span>
+        <span class="dtitle">初七 2/12（周五）· 潮州 → 南平延平（中转②，仅住）</span>
+        <span class="chips"><span class="chip time">8:30 出发 → 16:00–17:00 抵</span><span class="chip drive">约480–560km</span><span class="chip">纯驾约 6h · 总 7.5–8.5h</span></span>
+      </div>
+      <div class="kv"><div class="k go">行</div><div>8:30 潮州出发，走甬莞高速转长深高速、京台高速方向。纯驾驶约 6h；春节初七返程车流 + 三明南下高速闪充约 35–50min，全程按 <b>7.5–8.5h</b> 预留。预计 <b>13:30–14:00 到三明南收费站</b>（约406km，按5折到点余电约 <b>19%</b>，贴近20%红线）；闪充后约 91km/1.2h，<b>16:00–17:00 到延平</b>。</div></div>
+      <div class="kv"><div class="k chg">充</div><div><b>下高速口：G25 三明南收费站（约406km，余约19%）</b>——永安北出口非4S比亚迪闪充最近5.78km（超5km）、最近的万佰翔是4S店（春节营业不确定），所以换到三明南：<br><b>主选：闪充(三明工业南路智慧汽车园)充电站</b>（小程序显示“闪充(三明工业南路智慧汽…)”），距三明南出口 2.93km，00:00–23:59，闲4/4（比亚迪闪充免费，非4S）<br><b>备选1：新电途快充（收费）闽投三明城投家居建材城充电站</b>，距出口 2.8km，12/18闲<br><b>备选2：其他快充（收费）大阪1路充电站（蔚景云）</b>，距出口 2.06km，16枪（查询时0闲）；另三明南5km内公共快充仅以上两处。<br><i class="muted">说明：闪充(三明永安佳洁广场) 5.78km 超5km、万佰翔/方程豹等4S店营业不确定，均不列入。</i><br>到延平约余 70%；<b>住处慢充过夜补满</b>（默认前提）。</div></div>
+      <div class="kv"><div class="k see">说明</div><div><b>福建只玩土楼</b>：南平仅作回程中转住宿+补电+吃饭，不安排双溪楼、九峰索桥、延寿楼、延平画廊等景点；到店休整，最多四鹤巷简单吃个晚饭。</div></div>
+      <div class="kv"><div class="k eat">吃</div><div>酒店附近简餐或<b>四鹤巷</b>快餐式吃一碗：<span class="food">吴记四鹤牛肉丸、阿婆碱粿、陈阿婆豆腐脑、傻哥光饼</span>（不安排逛街）。</div></div>
+      <div class="kv"><div class="k">住</div><div><b>主选：南平雅阁国际大酒店</b>｜<b>备选1：南平汉歌诚品酒店（延平站大学城店）</b>｜<b>备选2：维也纳酒店（南平延平店）</b>。延平区水南/江南新区/江滨外围（1晚）：老城多坡、停车紧，选免费停车+家庭房；注意高铁“南平市站”在建阳区，<b>自驾直接导航延平区</b>；BYD闪充按小程序搜“延平区”定位确认。详见住宿专题。</div></div>
+    </article>
+
+    <article class="day-card">
+      <div class="dhead">
+        <span class="dchip">D7</span>
+        <span class="dtitle">初八 2/13（周六）· 南平延平 → 宁波</span>
+        <span class="chips"><span class="chip time">8:00 出发 → 16:30–17:30 到家（可晚到）</span><span class="chip drive">约606km</span><span class="chip">纯驾 6.8h · 总 8–9.5h</span></span>
+      </div>
+      <div class="kv"><div class="k go">行</div><div>8:00 延平出发，走京台高速转沪昆高速、甬金高速。纯驾驶约 6.8h；初八是高速免费最后一天，返程车流 + 龙游下高速闪充约 45–60min，全程按 <b>8–9.5h</b> 预留。预计 <b>12:40–13:20 到龙游收费站</b>（约377km，按5折到点余电约 <b>25%</b>）；闪充后约 230–278km/3–3.5h，<b>16:30–17:30 到家</b>（可晚到，不用赶）。</div></div>
+      <div class="kv"><div class="k chg">充</div><div><b>下高速口：G60 龙游收费站（约377km，余约25%）</b>，出口5km内优先比亚迪闪充（均为非4S公共站）：<br><b>主选：闪充(衢州龙游禧广场)充电站</b>，距出口 434m，00:00–24:00，闲2/2，0.79元/度起<br><b>备选1：闪充(衢州龙游禧广场)充电站1</b>，距出口 439m，00:00–24:00，闲1/2<br><b>备选2：闪充(衢州龙游浙商银行)充电站</b>，距出口 4.16km，00:00–24:00，闲4/4<br><i class="muted">额外备选：闪充(衢州龙游城东东方商厦) 4.52km（≤5km）；比亚迪龙游之迪为4S店且6.45km，不列。</i></div></div>
+      <div class="kv"><div class="k see">额外</div><div>若想枪多优先：把<b>龙游浙商银行（4/4枪，4.16km）</b>当主选，禧广场两个站作备选1/2，距离都在5km内。</div></div>
+      <div class="warn"><b>补电别拖：</b>初八返程车流大，主选满/故障就按备选顺序换，不等；甬金高速有改扩建施工，留足时间，不疲劳驾驶。高速免费至当天24:00。</div>
+    </article>
+  </section>
+
+  <section id="charging" class="panel">
+    <h2><span class="no">3</span>高速补能表（每300–400km下高速 · 主选比亚迪闪充5km内 · 避开4S店 · 主1备2）</h2>
+    <div class="note"><b>口径：</b>腾势N8纯电 1003km旗舰版（130.15kWh），高速续航按5折 ≈ <b>501km</b>；100%→20% 可用约 <b>400km</b>。<b>规则：</b>每300–400km下一次高速；主选只用比亚迪闪充（免费、避开4S店，春节4S店营业不确定），并在出口5km内；出口5km内没有合适比亚迪闪充就换高速口；备选用新电途/其他快充（收费）兜底，也在出口5km内；每个点主选1+备选2；以比亚迪闪充小程序/比亚迪官网充电站查询页实时为准。单日里程不超过700–800km（全程最长606km）。本表只列高速下出口补能；默认每晚住处慢充补满。出发当天在小程序看实时空闲枪数，主选满/故障直接按备选顺序换。</div>
+    <div class="table-wrap">
+      <table>
+        <thead><tr><th>天 / 路段</th><th>计划下高速口</th><th>累计 / 余电</th><th>主选（比亚迪闪充，免费）</th><th>备选1（收费快充）</th><th>备选2（收费快充）</th></tr></thead>
+        <tbody>
+          <tr>
+            <td><b>D1 宁波→福州</b></td>
+            <td><b>G15 分水关收费站</b></td>
+            <td>约362km / 约28%</td>
+            <td><b>闪充(宁德分水关收费站出口)</b> · 出口同名站（非4S）· 00:00–23:59 · 闲2/2</td>
+            <td><b>新电途：福鼎分水关村委会停车场充电站</b> 2.35km · 6枪/3闲</td>
+            <td><b>新电途：远乐福鼎分水关重卡充电站</b> 2.38km · 38枪（查询时0闲）<br><span class="small">另：中国石化玉苍山4.49km（6/6闲）</span></td>
+          </tr>
+          <tr>
+            <td><b>D2 福州→云水谣</b></td>
+            <td><b>S61 漳州北收费站</b></td>
+            <td>约283km / 约44%</td>
+            <td><b>闪充(漳州闽南水乡亚朵酒店)</b> 3.45km · 闲2/2 · 00:00–23:59</td>
+            <td><b>闪充(漳州益民花园西区)充电站</b> 3.93km · 闲2/2 · 00:00–24:00</td>
+            <td><b>新电途：智电新能源快充站（大车可充）</b> 2.95km · 4/30闲<br><span class="small">4S店（华骏天捷/全迪）不列；明欣福园5.03km超5km不列</span></td>
+          </tr>
+          <tr>
+            <td><b>D6 潮州→延平</b></td>
+            <td><b>G25 三明南收费站</b></td>
+            <td>约406km / 约19%<br><span class="small">贴20%红线</span></td>
+            <td><b>闪充(三明工业南路智慧汽车园)充电站</b> 2.93km · 闲4/4 · 00:00–23:59（非4S）</td>
+            <td><b>新电途：闽投三明城投家居建材城充电站</b> 2.8km · 12/18闲</td>
+            <td><b>大阪1路充电站（蔚景云）</b> 2.06km · 16枪（查询时0闲）<br><span class="small">永安北因非4S闪充5.78km、万佰翔为4S而放弃</span></td>
+          </tr>
+          <tr>
+            <td><b>D7 延平→宁波</b></td>
+            <td><b>G60 龙游收费站</b></td>
+            <td>约377km / 约25%</td>
+            <td><b>闪充(衢州龙游禧广场)充电站</b> 434m · 闲2/2 · 00:00–24:00 · 0.79元/度起</td>
+            <td><b>闪充(衢州龙游禧广场)充电站1</b> 439m · 闲1/2 · 00:00–24:00</td>
+            <td><b>闪充(衢州龙游浙商银行)充电站</b> 4.16km · 闲4/4 · 00:00–24:00<br><span class="small">额外：城东东方商厦4.52km（≤5km）</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <ul>
+      <li><b>免费 / 4S口径：</b>D1/D2/D6/D7 主选均为比亚迪官方闪充（按你的权益免费，小程序标价仅作参考），且均为<b>非4S公共站</b>；D1/D6/D2 备选为收费快充（新电途/蔚景云/中国石化），D7 备选均为比亚迪闪充。4S店（万佰翔、瑞迪、正瑞、华骏天捷、全迪、方程豹等）春节营业不确定，不列入主备。</li>
+      <li><b>9分钟闪充：</b>仅比亚迪闪充桩可 10%→97% 约9分钟；新电途等其他快充按 30–50 分钟预留（D1、D6 总时长已按此算）。</li>
+      <li><b>下高速距离：</b>全部控制在出口5km内：D1 分水关（主选出口同名站，备选2.35/2.38km）；D2 漳州北（主3.45、备3.93、备2.95km）；D6 三明南（主2.93、备2.8、备2.06km）；D7 龙游（主434m、备439m、备4.16km）。D1 362km、D2 283km、D6 406km、D7 377km 均落在 300–400km 补能区间附近（D6 贴20%红线）。</li>
+      <li><b>站名显示：</b>部分站名在小程序里被截断（如“闪充(三明工业南路智慧汽…)”），搜索括号内关键词即可；实时桩况/价格出发当天复核。</li>
+    </ul>
+  </section>
+
+  <section id="tulou" class="panel">
+    <h2><span class="no">4</span>福建土楼专题：为什么选云水谣、怎么玩不累</h2>
+    <div class="facts" style="margin-top:0">
+      <div class="fact"><b>选云水谣</b><span>福州→约381km/4.4h；云水谣→汕头约218km/2.7h，顺路；古栈道、怀远楼、和贵楼一层平地，适合老人；住一晚不赶。</span></div>
+      <div class="fact"><b>放弃田螺坑</b><span>“四菜一汤”上下观景台要爬坡走台阶；与云水谣分属两镇、分开售票各90元，半天跑两地太赶。</span></div>
+      <div class="fact"><b>永定备选</b><span>洪坑/高北约375km/4.2h+210km/2.5h，同样顺路；但村落坡道比云水谣多，本版首选云水谣。</span></div>
+    </div>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th>项目</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><b>门票</b></td><td>云水谣 90元/人（含怀远楼、和贵楼、古栈道）；景交车 15元另收；田螺坑 90元、河坑 40元分开售票。60–69岁半价、70岁以上免票（现行参考，出发前复核）。</td></tr>
+          <tr><td><b>开放/入园</b></td><td>云水谣古村全天开放；怀远楼、和贵楼 08:00–18:00（以现场公告为准）；D2 下午古栈道+怀远楼，D3 上午和贵楼。</td></tr>
+          <tr><td><b>不走台阶版</b></td><td>怀远楼、和贵楼只走一层天井与回廊（平地），不上楼；田螺坑观景台等全部放弃；古栈道是鹅卵石路，穿防滑鞋、慢走。</td></tr>
+          <tr><td><b>天气/安全</b></td><td>2月山区约8–15℃、湿冷多雨，带薄羽绒/雨具；进山最后约103km（漳州北→云水谣）为高速+山路，白天开、不夜驾；民宿选新式装修、一楼无台阶或带电梯。</td></tr>
+          <tr><td><b>住宿</b></td><td>云水谣景区内/书洋镇新式民宿家庭套房1晚，确认可住4人、停车、热水/暖气；不建议老木楼（楼梯陡、隔音差）。</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="shows" class="panel">
+    <h2><span class="no">5</span>演艺专题：坐着看、不爬山</h2>
+    <p>本版安排<b>两场室内英歌舞，体验互补</b>：<b>① D3 潮博馆英歌舞（15:30，大场馆正规演出，20–40分钟）</b> + <b>② D5 潮州府城/潮湟英歌体验馆（茶馆小场，30–40分钟，含舞狮+潮剧+工夫茶，二选一）</b>。两场内容有重叠但形式不同（大戏 vs 茶馆互动），带小孩可按状态都去或只去一场；D4 街头英歌/醒狮只顺路远观；保留广济桥灯光秀/拆桥（D4）。福建只玩土楼，不再安排《最忆船政》；普宁英歌情因7天版无空档不去；<b>不上岛、不去海边</b>。</p>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th>演出</th><th>时间·地点</th><th>票价</th><th>本版安排</th></tr></thead>
+        <tbody>
+          <tr><td><b>汕头潮博馆英歌舞</b></td><td>濠江区南滨路·潮汕历史文化博览中心；周二至周日 10:30/15:30，约20–40分钟，周一闭馆，节假日可能加场（以官方公告为准）</td><td>双人116元 / 三人168元 / 四人218元；1.2米以下免票</td><td>✅ D3 15:30 场（<b>室内英歌舞①</b>，大场馆有座；原资料含舞狮，以当天为准；需提前预约）</td></tr>
+          <tr><td><b>潮州府城英歌体验馆</b></td><td>湘桥区太平路82号首层，11:00–22:00，约30–40分钟；潮剧+舞狮+英歌舞+工夫茶</td><td>成人88元/儿童49元（拼桌）</td><td>✅ D5 二选一（<b>室内英歌舞②</b>，茶馆小场：舞狮+潮剧+英歌+茶，孩子互动感强）</td></tr>
+          <tr><td><b>潮湟英歌舞体验馆</b></td><td>上水门街府学旧地，约30–40分钟，含功夫茶茶点</td><td>成人68元、双人136元</td><td>✅ D5 二选一（<b>室内英歌舞②</b>，68/136元，含功夫茶茶点）</td></tr>
+          <tr><td><b>广济桥灯光秀/拆桥</b></td><td>潮州古城东门外；拆桥约17:30（节假日17:30清场）；灯光秀20:00，节假日加演21:30，约10分钟</td><td>江边免费看；登桥20元/人</td><td>✅ D4 17:10前到江边、20:00灯光秀</td></tr>
+          <tr><td><b>普宁英歌情景區</b></td><td>揭阳普宁大坝镇；13:00–21:00，16:00《烟火潮汕》、19:30《英歌情》；汕头约82km/1.1h</td><td>成人159元起，家庭票(2大1小)359元起</td><td>△ 本版不去（7天版无空档）</td></tr>
+          <tr><td><b>《最忆船政》</b></td><td>福州马尾船政文化城；官方现挂 16:30–17:50</td><td>¥258/人</td><td>❌ 本版取消（福建只玩土楼，福州仅中转）</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="warn"><b>复核提醒：</b>以上场次/票价/开闭馆为 2026 年公开及官方信息；2027 春节出发前按“汕头本地宝”“濠江发布/潮阳发布/澄海发布”“潮博馆公众号”逐项确认，潮博馆票提前预约。</div>
+  </section>
+
+  <section id="compare" class="panel">
+    <h2><span class="no">6</span>“独家 vs 同质化”对照表</h2>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th>城市</th><th>同质化（退为吃饭背景）</th><th>本版独家核心</th><th>为什么独家</th></tr></thead>
+        <tbody>
+          <tr><td>云水谣（福建唯一）</td><td>普通古镇商业街</td><td>怀远楼 + 和贵楼 + 古栈道</td><td>世界遗产福建土楼；和贵楼建在沼泽上、200多根松木打桩；平地适合老人</td></tr>
+          <tr><td>汕头</td><td>普通骑楼街</td><td>潮博馆英歌舞（室内剧场版）+《阿嬷》取景地+侨批馆</td><td>全国独一份民俗，剧场对号入座不挤；小公园77号、陶芳酒楼是电影取景地</td></tr>
+          <tr><td>潮州</td><td>牌坊街、开元寺</td><td>广济桥灯光秀+拆桥奇观 + 龙湖古寨 + 嵌瓷 + 金漆木雕</td><td>灯光秀配潮汕音乐、浮桥每天启闭全国罕见；阿婆祠/先生祠罕见；嵌瓷潮汕独有</td></tr>
+          <tr><td>福州/南平</td><td>仅中转住宿、吃饭、补电</td><td>福州 D1 晚间烟台山历史风貌区（免费平地小活动）；其余不排福建收费景点</td><td>按“福建只要土楼”的要求，除烟台山晚间散步外全部取消，节省一天给土楼</td></tr>
+        </tbody>
+      </table>
+    </div>
+  </section>
+
+  <section id="film" class="panel">
+    <h2><span class="no">7</span>《给阿嬷的情书》取景地：顺路对照</h2>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th>取景地</th><th>电影里的场景</th><th>在本行程</th></tr></thead>
+        <tbody>
+          <tr><td><b>汕头小公园·海平路77号</b></td><td>“暹南电影院”，门口留电影海报、黄包车道具</td><td>✅ D3 小公园步行范围</td></tr>
+          <tr><td><b>汕头陶芳酒楼旧址</b>（万安街3号）</td><td>“裕丰银信局”书写收寄侨批</td><td>✅ D3 小公园步行范围</td></tr>
+          <tr><td><b>潮州龙湖古寨·黄氏宗祠</b></td><td>“泰国潮州会馆”、晓伟寻亲见爷爷牌位</td><td>✅ D4 已排主线</td></tr>
+          <tr><td><b>潮州广济桥 / 西湖湖心亭</b></td><td>淑柔与三孩子合影的背景、照相馆背景布</td><td>✅ D4 广济桥；D5 西湖（平地）</td></tr>
+          <tr><td><b>汕头侨批文物馆</b></td><td>电影核心“侨批”原型实物（世界记忆名录）</td><td>✅ D4 上午保留（9:00–9:45，室内免费有座）</td></tr>
+          <tr><td><b>潮州泰佛殿</b></td><td>晓伟到“泰国”寻亲场景，金顶白墙棕榈林</td><td>⚠️ 本版不进殿（韩江东岸山坡，有台阶；门口远观即可）</td></tr>
+          <tr><td><b>澄海樟林古港·陈慈黉故居</b></td><td>两位阿嬷的家、片尾重逢、“下南洋”红头船</td><td>△ 离汕头市区约40km，带老人不建议专程跑</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip">主线取景地（小公园、龙湖古寨、广济桥、西湖）全都顺路、平地、免费；泰佛殿因台阶放弃入内，不遗憾。</div>
+  </section>
+
+  <section id="hotel" class="panel">
+    <h2><span class="no">8</span>住宿专题：三大一小套房 · 远离核心市区 · 酒店主1备2</h2>
+    <p><b>结论：自驾可以“稍微远离核心市区”，但控制在到核心景区车程 5–15 分钟、靠近次日上高速口；避开古城/小公园核心（春节贵、停车难、巷窄）。</b>三大一小优先订<b>两居套房/家庭套房（2张1.5米床+沙发床）</b>。以下每城给<b>主选1 + 备选2</b>（2026-12公开平台信息，房价/房型以预订页与电话为准）；<b>订前必问：可住4人、含4份早餐、免费停车、有充电桩/BYD闪充距离、老人房一楼或电梯。</b>“周边有比亚迪闪充”以出发前在<b>比亚迪闪充小程序</b>搜酒店定位为准；已核实的附近站直接写在城市标题行。</p>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th>城市 / 角色</th><th>候选酒店 / 民宿</th><th>区域 / 为什么合适 · 注意</th></tr></thead>
+        <tbody>
+          <tr><td colspan="3" style="background:#e6f4f1;font-weight:800;color:#0f5f59">福州（D1，1晚）· 选仓山区（非核心、近烟台山晚间活动、上G15方便）；周边比亚迪闪充：以小程序按酒店定位查（仓山/奥体一带）</td></tr>
+          <tr><td><b>主选</b></td><td><b>全季酒店（福州烟台山公园上三路店）</b></td><td>仓山区上三路32号；2019开业；步行/短驾到烟台山，晚间小活动最顺；非三坊七巷核心；家庭房/套房需电话确认4人入住</td></tr>
+          <tr><td>备选1</td><td><b>福州仓山万达金山地铁站亚朵酒店</b></td><td>仓山区金洲南路333号；房型有“尊享家庭房”；近仓山万达/金山；非核心；确认4人可住+免费停车+充电桩</td></tr>
+          <tr><td>备选2</td><td><b>全季酒店（福州仓山万达广场奥体店）</b></td><td>仓山区奥体/仓山万达；免费停车场；非核心、去G15方便；家庭房需确认可住4人+充电桩</td></tr>
+          <tr><td colspan="3" style="background:#f8fafc;font-weight:700">云水谣（D2，1晚）· 周边<b>没有</b>比亚迪闪充，靠住处慢充；D2 已在漳州北补电到≥90%，到云水谣约余70%</td></tr>
+          <tr><td><b>主选</b></td><td><b>简宿·云水隐庐臻选土楼全幅画景度假民宿（云水谣景区店）</b></td><td>2022开业、免费停车场；确认<b>一楼无台阶或带电梯</b>、可住4人、暖气/热水；新式装修，不选老木楼</td></tr>
+          <tr><td>备选1</td><td><b>花奢·1949设计师亲子度假型智能民宿（云水谣水车店）</b></td><td>2021开业、亲子、免费停车场；确认一楼/电梯、可住4人、暖气；离水车/古栈道近</td></tr>
+          <tr><td>备选2</td><td><b>云水歌谣·蝶墅（南靖土楼云水谣店）</b></td><td>云水谣水车旁/溪边；免费停车、餐厅/茶室/洗衣；确认无台阶房或电梯、可住4人</td></tr>
+          <tr><td colspan="3" style="background:#e6f4f1;font-weight:800;color:#0f5f59">汕头（D3，1晚）· 龙湖区万象城外围/东海岸，避开小公园老城；附近比亚迪闪充（非4S）：闪充(汕头金平浮西市场)约2.75km、闪充(汕头陇头社区)约3.5km</td></tr>
+          <tr><td><b>主选</b></td><td><b>汕头万象城金砂东路亚朵酒店</b></td><td>龙湖区金砂路127号；亲子房/需确认4人套房；非老城；去小公园/潮博馆打车方便；确认停车+充电桩</td></tr>
+          <tr><td>备选1</td><td><b>汕头万象城黄河路亚朵酒店</b></td><td>龙湖区；2023开业、亲子主题房、免费停车场；确认可住4人房型+充电桩</td></tr>
+          <tr><td>备选2</td><td><b>丽呈铂锐酒店（汕头万象城龙眼南路美食街店）</b></td><td>龙湖区万象城/龙眼南路美食街；非老城；家庭房/套房需电话确认可住4人+停车+充电</td></tr>
+          <tr><td colspan="3" style="background:#e6f4f1;font-weight:800;color:#0f5f59">潮州（D4–D5，2晚）· 湘桥区人民广场/潮州大道外围，避开古城窄巷；周边比亚迪闪充：出行前小程序按酒店定位查（非4S优先）</td></tr>
+          <tr><td><b>主选</b></td><td><b>潮州人民广场亚朵酒店</b></td><td>湘桥区潮州大道南较西路1号；免费停车场；5–15分钟到牌坊街/广济桥；家庭房/套房需确认4人+充电桩</td></tr>
+          <tr><td>备选1</td><td><b>莱汾臻品逸宿</b></td><td>古城外围公寓套房（空间大，适合三大一小）；确认可住4人、停车、充电；两晚连住</td></tr>
+          <tr><td>备选2</td><td><b>素雅精品公寓</b></td><td>古城外围、春节价亲民、免费停车（原资料）；确认套房可住4人+充电桩</td></tr>
+          <tr><td colspan="3" style="background:#e6f4f1;font-weight:800;color:#0f5f59">延平（D6，1晚）· 水南/江南新区或江滨外围，老城多坡不选；周边比亚迪闪充：出行前小程序搜“延平区”定位确认</td></tr>
+          <tr><td><b>主选</b></td><td><b>南平雅阁国际大酒店</b></td><td>延平区溪路56号；江河景房、家庭房/套房；2019开业；确认4人房+免费停车+充电桩</td></tr>
+          <tr><td>备选1</td><td><b>南平汉歌诚品酒店（延平站大学城店）</b></td><td>延平区/大学城；免费停车场+充电桩、房间大；近延平站、去京台高速方便；家庭房确认4人</td></tr>
+          <tr><td>备选2</td><td><b>维也纳酒店（南平延平店）</b></td><td>延平区连锁；家庭房需电话确认4人入住；停车+充电桩确认</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="good"><b>订房三条：</b>① 每城按“主选1+备选2”同时问，确认可住4人、含4份早餐、加床费；② <b>必须问清免费停车+充电桩</b>（纯电过夜补能关键，公开列表不一定写清），并在地图上看与比亚迪闪充小程序最近站的距离；③ 春节房价上浮明显，现在（提前6–7周）订，优先可免费取消的；6晚住宿预算约 2,500–3,900 元。<br><b>酒店信息说明：</b>酒店/民宿名与设施来自2026-12公开平台信息；房型库存、春节价格、是否可住4人、充电桩是否可用均以电话/预订页为准。</div>
+  </section>
+
+  <section id="food" class="panel">
+    <h2><span class="no">9</span>美食清单与生腌安全线</h2>
+    <p><b>牛肉火锅 / 牛肉丸：</b>汕头福合埕、陈记顺和、贵宾牛（杏花吴记总店排队久，错峰）；潮州镇记牛杂、阿娟牛肉丸。带老人小孩优先选分店多、等位压力小、有卡座的店。</p>
+    <p style="margin-top:8px"><b>独家小吃：</b>龙湖酥糖、龙湖炖糕、鸭母捻、卤鹅、蚝烙、甘草水果、鱼饭；云水谣/书洋镇土鸡汤、笋干、溪鱼、客家酿豆腐；福州鱼丸肉燕锅边糊（简餐）；南平延平四鹤牛肉丸、碱粿、豆腐脑、光饼（中转简餐）。</p>
+    <div class="warn"><b>生腌安全线：</b>老人、儿童、孕妇及肠胃弱人群<b>直接不吃生腌</b>；替代为熟腌、白灼海鲜、鱼饭、海鲜砂锅粥。成年人浅尝放最后，不空腹、不一次点多；备整肠丸、健胃消食片、蒙脱石散。</div>
+  </section>
+
+  <section id="cost" class="panel">
+    <h2><span class="no">10</span>费用估算（三大一小 · 7天6晚 · 纯电SUV）</h2>
+    <div class="table-wrap">
+      <table class="compact">
+        <thead><tr><th>项目</th><th>估算</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td>电费</td><td>100–350元</td><td>全程约2,350–2,450km；D1/D2/D6/D7 主选均为比亚迪闪充（按权益免费）；仅启用到新电途/中国石化等收费备选时按实际付费（约40–80元/次）+ 住处慢充</td></tr>
+          <tr><td>住宿</td><td>2,500–3,900元</td><td>6晚，三大一小套房/家庭房；春节潮汕上浮明显，早订可省</td></tr>
+          <tr><td>餐饮</td><td>2,200–3,400元</td><td>牛肉火锅、小吃、海鲜为主；生腌替代熟食可控</td></tr>
+          <tr><td>门票/体验</td><td>600–950元</td><td>云水谣90元/人（老人按年龄减免）＋潮博馆四人218元＋D5潮州英歌体验馆（府城88/49或潮湟68档，二选一）；侨批馆、龙湖古寨、灯光秀、西湖、茶馆（按消费）免费或低消；船政/最忆船政已取消</td></tr>
+          <tr><td><b>合计</b></td><td><b>约5,400–8,600元</b></td><td>不含购物和意外支出；含固定门票与体验；高速免费至2/13 24:00</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="tip">隐性费用：景区停车（云水谣、小公园周边、广济桥周边）、古寨内小吃、茶馆茶位等，按200–400元备用。</div>
+  </section>
+
+  <section id="checklist" class="panel">
+    <h2><span class="no">11</span>带娃老人贴心清单</h2>
+    <ul>
+      <li><b>全程不爬山、不走台阶：</b>云水谣只走一层平地；潮州放弃韩文公祠/泰佛殿；延平不排江滨景点；每天午后可回酒店休息。</li>
+      <li><b>补能节奏：</b>每300–400km下高速一次，余20%前必须补；主选+备选2提前在小程序截图；每次下高速+闪充按25–55分钟（D1其他快充按50–70分钟）预留。</li>
+      <li><b>车上：</b>颈枕、薄毯、保温杯、折叠小凳（看巡游时老人坐）、耳塞（鼓点响）、儿童安全座椅。</li>
+      <li><b>肠胃：</b>整肠丸、健胃消食片、蒙脱石散；生腌“成人浅尝、老人小孩不碰”提前说好。</li>
+      <li><b>土楼/古寨：</b>鹅卵石路与石板路雨天微滑，穿防滑鞋；土楼内木楼梯陡窄，老人小孩不上楼；寨内仍有居民生活，拍人先打招呼。</li>
+      <li><b>民俗现场：</b>老人备口罩，孩子穿亮色衣服、约走散集合点；室内英歌舞共两场（D3 潮博馆大场馆① + D5 潮州体验馆茶馆小场②，二选一）；街头巡游只在顺路时远观10–15分钟，不挤进人群；春节人流大，小公园/广济桥打车或步行前往。</li>
+      <li><b>天气与驾驶：</b>2月宁波/闽北湿冷多雨，潮汕13–21℃；带雨具、薄羽绒、防滑鞋；G15沿海与京台山区隧道多，雨雾天白天走、不夜驾；两名司机轮换，每2小时进服务区；单日纯驾驶均不超过7h（D7约6.8h）。</li>
+    </ul>
+  </section>
+
+  <footer>
+    <p>宁波—潮汕 春节自驾7天 · 去同质化版 <b>v9A（双英歌版）</b>（2026-12-30 修订 · v8美化排版 · 福建仅土楼 · <b>室内英歌舞2场：D3潮博馆① + D5潮州体验馆②</b> · D4保侨批馆/街头只远观 · 不上岛不去海边 · D1烟台山晚间小活动 · 酒店主1备2 · 分水关/三明南高速补能 · 避开4S店 · 单日≤700–800km）</p>
+    <p>历史版本保留用于回溯：v8 = 宁波潮汕春节7天自驾游_去同质化版_v8.html；v7 = ..._v7.html；v6 = ..._v6.html；v5 = ..._v5.html；v4 = ..._v4.html；初始版 v1 = 宁波潮汕春节7天自驾游_去同质化版.html</p>
+    <p>行程：2027年2月7日（初二）—2月13日（初八）· 7天6晚 · 腾势N8纯电1003km旗舰版 · 三大一小<br>
+    时间为春节车流+补能估算（纯驾驶按路网6.5–7h/4.4–4.8h/2.7h/6.0h/6.8h），实际以导航为准；高速补能站点/空闲枪数/营业时间来自比亚迪闪充小程序与比亚迪官网充电站查询页（查询于2026-12-30），出发当天以小程序实时为准；云水谣门票90元/人（田螺坑/云水谣分开售票，据福建省发改委）；2027年放假安排据国务院办公厅通知（2月5日—13日共9天，高速免费2月5日0:00—13日24:00）。<br>
+    <b>出发前逐项复核官方公众号与小程序的场次、票价、开放时间；高速补能备选站按小程序实时调整；4S店充电站春节营业不确定，未列入主备选；本版不上岛、不去海边；酒店/民宿房型与充电桩以电话和预订页为准，比亚迪闪充以小程序酒店定位为准。</b></p>
+    <a class="top-link" href="#">↑ 回到顶部</a>
+  </footer>
+
+</main>
+</body>
+</html>
